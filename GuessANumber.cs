@@ -5,37 +5,88 @@
         static void Main(string[] args)
         {
             Random randomNumber = new Random();
-            int computerNumber = randomNumber.Next(1, 101);
+            string playerDescision = "";
 
-            while (true) 
+            do
             {
-                Console.Write("Guess a number (1-100): ");
+                int levels = 1;
+                bool gameOver = false;
 
-                string playerInput = Console.ReadLine();
-                bool isValid = int.TryParse(playerInput, out int playerNumber);
-                if (isValid)
+                while (levels <= 3 && !gameOver)
                 {
-                    if (playerNumber == computerNumber)
+                    int maxAttempts = 0;
+                    int maxNumber = 0;
+                    int attempts = 0;
+
+                    if (levels == 1)
                     {
-                        Console.WriteLine($"You guessed it!");
-                        break;
+                        maxAttempts = 15;
+                        maxNumber = 50;
                     }
-                    else if (playerNumber > computerNumber)
+                    else if (levels == 2)
                     {
-                        Console.WriteLine($"Too High");
+                        maxAttempts = 10;
+                        maxNumber = 100;
                     }
-                    else
+                    else if (levels == 3)
                     {
-                        Console.WriteLine($"Too Low");
+                        maxAttempts = 5;
+                        maxNumber = 200;
+                    }
+
+                    int computerNumber = randomNumber.Next(1, maxNumber + 1);
+
+                    Console.WriteLine("Level: " + levels);
+                    Console.WriteLine("Guess a number (1-" + maxNumber + "):");
+
+                    while (attempts < maxAttempts)
+                    {
+                        string playerInput = Console.ReadLine();
+                        bool isValid = int.TryParse(playerInput, out int playerNumber);
+
+                        if (!isValid)
+                        {
+                            Console.WriteLine("Invalid input.");
+                            continue;
+                        }
+
+                        attempts++;
+
+                        if (playerNumber == computerNumber)
+                        {
+                            Console.WriteLine("You guessed it!");
+                            Console.WriteLine("You completed level " + levels + "!");
+                            levels++;
+                            break;
+                        }
+                        else if (playerNumber > computerNumber)
+                        {
+                            Console.WriteLine("Too High");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Too Low");
+                        }
+
+                        if (attempts == maxAttempts)
+                        {
+                            Console.WriteLine("You lost! The number was " + computerNumber);
+                            gameOver = true;
+                        }
                     }
                 }
-                else
+
+                if (!gameOver)
                 {
-                    Console.WriteLine($"Invalid input.");   
+                    Console.WriteLine("You won the game!");
                 }
 
+                Console.WriteLine("Do you want to play again? Type [y]es or [n]o!");
+                playerDescision = Console.ReadLine();
 
-            }
+            } while (playerDescision == "yes" || playerDescision == "y");
+
+            Console.WriteLine("Thanks for playing!");
         }
     }
 }
